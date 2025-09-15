@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Project Material Table</masterLabel>
+    <description>Editable table for managing FAA Buy American Project Materials with inline editing and calculations</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <!-- INPUT Properties - These connect to your Flow variables -->
+            <property 
+                name="waiverId" 
+                type="String" 
+                label="Waiver Record ID" 
+                description="Pass the Waiver record ID from your Flow (use recordId or variable)"
+                required="true"
+                default=""/>
+            
+            <property 
+                name="existingRecords" 
+                type="@salesforce/schema/Project_Material__c[]" 
+                label="Existing Project Materials (Input)" 
+                description="Optional: Pass existing Project Material records collection to edit"
+                required="false"/>
+            
+            <property 
+                name="showInstructions" 
+                type="Boolean" 
+                label="Show Instructions" 
+                description="Display the instructions box above the table"
+                default="true"
+                required="false"/>
+            
+            <property 
+                name="showSummary" 
+                type="Boolean" 
+                label="Show Summary Boxes" 
+                description="Display the cost summary boxes"
+                default="true"
+                required="false"/>
+            
+            <property 
+                name="maxRows" 
+                type="Integer" 
+                label="Maximum Rows" 
+                description="Maximum number of material rows allowed (default 200)"
+                default="200"
+                required="false"/>
+            
+            <!-- OUTPUT Properties - These return data to your Flow -->
+            <property 
+                name="outputRecords" 
+                type="@salesforce/schema/Project_Material__c[]" 
+                label="Project Materials Collection (Output)" 
+                role="outputOnly"
+                description="Returns all Project Material records - store in a collection variable"/>
+            
+            <property 
+                name="recordsToCreate" 
+                type="@salesforce/schema/Project_Material__c[]" 
+                label="New Records to Create" 
+                role="outputOnly"
+                description="Only new records that need to be created"/>
+            
+            <property 
+                name="recordsToUpdate" 
+                type="@salesforce/schema/Project_Material__c[]" 
+                label="Records to Update" 
+                role="outputOnly"
+                description="Only existing records that were modified"/>
+            
+            <property 
+                name="deletedRecordIds" 
+                type="String[]" 
+                label="Deleted Record IDs" 
+                role="outputOnly"
+                description="IDs of records that were deleted - use for Delete Records element"/>
+            
+            <!-- Number type for currency/decimal values per Salesforce docs -->
+            <property 
+                name="totalUSCost" 
+                type="String" 
+                label="Total US Cost" 
+                role="outputOnly"
+                description="Sum of all US material costs - output as text for Flow"/>
+            
+            <property 
+                name="totalNonUSCost" 
+                type="String" 
+                label="Total Non-US Cost" 
+                role="outputOnly"
+                description="Sum of all non-US material costs - output as text for Flow"/>
+            
+            <property 
+                name="totalMaterialCost" 
+                type="String" 
+                label="Total Material Cost" 
+                role="outputOnly"
+                description="Sum of all material costs - output as text for Flow"/>
+            
+            <property 
+                name="usPercentage" 
+                type="String" 
+                label="US Content Percentage" 
+                role="outputOnly"
+                description="Percentage of US content (0-100) - output as text for Flow"/>
+            
+            <property 
+                name="nonUSPercentage" 
+                type="String" 
+                label="Non-US Content Percentage" 
+                role="outputOnly"
+                description="Percentage of non-US content (0-100) - output as text for Flow"/>
+            
+            <property 
+                name="hasValidRecords" 
+                type="Boolean" 
+                label="Has Valid Records" 
+                role="outputOnly"
+                description="True if there are valid records to save"/>
+            
+            <property 
+                name="recordCount" 
+                type="Integer" 
+                label="Record Count" 
+                role="outputOnly"
+                description="Number of material records"/>
+        </targetConfig>
+        
+        <targetConfig targets="lightning__RecordPage,lightning__AppPage">
+            <property 
+                name="waiverId" 
+                type="String" 
+                label="Waiver Record ID" 
+                description="The ID of the parent Waiver record"
+                required="true"/>
+            
+            <property 
+                name="showInstructions" 
+                type="Boolean" 
+                label="Show Instructions" 
+                description="Display the instructions box"
+                default="true"/>
+            
+            <property 
+                name="showSummary" 
+                type="Boolean" 
+                label="Show Summary" 
+                description="Display the cost summary"
+                default="true"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

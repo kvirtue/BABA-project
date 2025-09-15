@@ -1,0 +1,129 @@
+<template>
+    <lightning-card title="Project Material Structure Worksheet" icon-name="standard:data_streams">
+        <div slot="actions">
+            <lightning-button 
+                label="Add Row" 
+                icon-name="utility:add"
+                onclick={handleAddRow}
+                variant="neutral"
+                title="Add a new material row">
+            </lightning-button>
+            <lightning-button 
+                label="Save All" 
+                icon-name="utility:save"
+                onclick={handleSave}
+                variant="brand"
+                title="Save all changes">
+            </lightning-button>
+        </div>
+        
+        <div class="slds-p-horizontal_medium">
+            <!-- Summary Section - Using displaySummary getter -->
+            <template if:true={displaySummary}>
+                <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                        <div class="slds-box slds-box_x-small slds-theme_shade">
+                            <p class="slds-text-title">Total U.S. Material Cost</p>
+                            <p class="slds-text-heading_medium slds-text-color_success">
+                                <lightning-formatted-number 
+                                    value={totalUSCost} 
+                                    format-style="currency" 
+                                    currency-code="USD">
+                                </lightning-formatted-number>
+                            </p>
+                            <p class="slds-text-body_small">{usPercentage}%</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                        <div class="slds-box slds-box_x-small slds-theme_shade">
+                            <p class="slds-text-title">Total Non-U.S. Material Cost</p>
+                            <p class="slds-text-heading_medium slds-text-color_warning">
+                                <lightning-formatted-number 
+                                    value={totalNonUSCost} 
+                                    format-style="currency" 
+                                    currency-code="USD">
+                                </lightning-formatted-number>
+                            </p>
+                            <p class="slds-text-body_small">{nonUSPercentage}%</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                        <div class="slds-box slds-box_x-small slds-theme_shade">
+                            <p class="slds-text-title">Total Material Cost</p>
+                            <p class="slds-text-heading_medium">
+                                <lightning-formatted-number 
+                                    value={totalMaterialCost} 
+                                    format-style="currency" 
+                                    currency-code="USD">
+                                </lightning-formatted-number>
+                            </p>
+                            <p class="slds-text-body_small">100%</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                        <div class="slds-box slds-box_x-small">
+                            <p class="slds-text-title">Record Count</p>
+                            <p class="slds-text-heading_medium">
+                                <lightning-formatted-number 
+                                    value={recordCount} 
+                                    format-style="decimal">
+                                </lightning-formatted-number>
+                            </p>
+                            <p class="slds-text-body_small">Material Items</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            
+            <!-- Instructions - Using displayInstructions getter -->
+            <template if:true={displayInstructions}>
+                <div class="slds-box slds-box_xx-small slds-m-bottom_medium slds-theme_info">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:info" size="small" variant="inverse"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p class="slds-text-body_small">
+                                <strong>Instructions:</strong> Enter material details below. Level 0 = Final Project, Level 1 = Components, Level 2 = Subcomponents. 
+                                Total costs are automatically calculated based on quantity and unit costs. All costs should exclude labor and retail markup.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            
+            <!-- Data Table -->
+            <div class="slds-scrollable_x">
+                <lightning-datatable
+                    key-field="tempId"
+                    data={projectMaterials}
+                    columns={columns}
+                    draft-values={draftValues}
+                    oncellchange={handleCellChange}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column
+                    suppress-bottom-bar>
+                </lightning-datatable>
+            </div>
+            
+            <!-- Empty State -->
+            <template if:false={hasValidRecords}>
+                <div class="slds-m-top_medium slds-text-align_center slds-text-color_weak">
+                    <lightning-icon icon-name="utility:table" size="large"></lightning-icon>
+                    <p class="slds-m-top_small">No materials added yet. Click "Add Row" to get started.</p>
+                </div>
+            </template>
+            
+            <!-- Footer Help Text -->
+            <div class="slds-m-top_medium slds-text-body_small slds-text-color_weak">
+                <ul>
+                    <li>Material Reference Numbers (Name) are auto-generated upon save</li>
+                    <li>Country codes should follow ISO 2-letter format (e.g., US, CA, MX, CN, JP)</li>
+                    <li>Use Level 0 for the final project total, Level 1 for components, Level 2 for subcomponents</li>
+                    <li>All currency values should exclude final assembly labor and retail markup</li>
+                    <li>Required fields: Level, Components/Subcomponents, Quantity, Unit of Measure</li>
+                </ul>
+            </div>
+        </div>
+    </lightning-card>
+</template>

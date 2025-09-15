@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.anthropic.com)",
+      "Bash(sf project deploy report:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

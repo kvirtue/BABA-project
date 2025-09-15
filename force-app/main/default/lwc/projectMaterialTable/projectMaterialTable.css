@@ -1,0 +1,136 @@
+/* Optional CSS for enhanced styling */
+
+/* Make the table scrollable horizontally on smaller screens */
+.slds-scrollable_x {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Enhance the summary boxes */
+.slds-box_x-small {
+    transition: all 0.3s ease;
+}
+
+.slds-box_x-small:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Highlight calculated fields */
+lightning-datatable ::deep .slds-text-color_weak {
+    background-color: #f3f2f2;
+    font-style: italic;
+}
+
+/* Add visual feedback for required fields */
+lightning-datatable ::deep .slds-is-required {
+    border-left: 3px solid #ea7600;
+}
+
+/* Improve button spacing */
+lightning-button {
+    margin-left: 0.5rem;
+}
+
+/* Style the percentage displays */
+.slds-text-body_small {
+    font-weight: 600;
+    color: #3e3e3c;
+}
+
+/* Success color for US percentage */
+.slds-text-color_success {
+    color: #027e46 !important;
+}
+
+/* Warning color for Non-US percentage */
+.slds-text-color_warning {
+    color: #dd7a01 !important;
+}
+
+/* Responsive grid adjustments */
+@media (max-width: 768px) {
+    .slds-size_1-of-1.slds-medium-size_1-of-4 {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Enhance the instruction box */
+.slds-theme_alert-texture {
+    background-color: #fdb813;
+    background-image: linear-gradient(45deg, rgba(0, 0, 0, 0.025) 25%, 
+                      transparent 25%, transparent 50%, 
+                      rgba(0, 0, 0, 0.025) 50%, 
+                      rgba(0, 0, 0, 0.025) 75%, 
+                      transparent 75%, transparent);
+    background-size: 64px 64px;
+}
+
+/* Add animation for new rows */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+lightning-datatable ::deep tr:last-child {
+    animation: slideIn 0.3s ease;
+}
+
+/* Style the record count box */
+.slds-box:not(.slds-theme_shade) {
+    background-color: #ffffff;
+    border: 1px solid #dddbda;
+}
+
+/* Add hover effect for action buttons */
+lightning-datatable ::deep .slds-button:hover {
+    background-color: #f3f2f2;
+    border-radius: 0.25rem;
+}
+
+/* Improve readability of currency fields */
+lightning-datatable ::deep lightning-formatted-number {
+    font-weight: 500;
+}
+
+/* Style for empty state message */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #3e3e3c;
+}
+
+.empty-state lightning-icon {
+    margin-bottom: 1rem;
+}
+
+/* Add visual separator between Level 0, 1, and 2 */
+lightning-datatable ::deep tr[data-level="0"] {
+    background-color: #f4f6f9;
+    font-weight: 600;
+}
+
+lightning-datatable ::deep tr[data-level="1"] {
+    background-color: #fafaf9;
+}
+
+/* Improve print styling */
+@media print {
+    .slds-card__header {
+        background-color: #f3f2f2;
+    }
+    
+    lightning-button {
+        display: none;
+    }
+    
+    .slds-scrollable_x {
+        overflow: visible;
+    }
+}
