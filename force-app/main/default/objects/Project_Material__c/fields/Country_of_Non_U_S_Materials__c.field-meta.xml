@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Country_of_Non_U_S_Materials__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter at minimum an abbreviation of a non-U.S. country from which the majority of non-U.S. material is sourced. We recommend using two-letter International Standards Organization (ISO) Country Codes.</inlineHelpText>
+    <label>Country of Non-U.S. Materials</label>
+    <length>2</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

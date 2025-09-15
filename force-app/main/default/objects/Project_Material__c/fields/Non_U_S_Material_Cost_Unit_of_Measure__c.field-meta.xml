@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_U_S_Material_Cost_Unit_of_Measure__c</fullName>
+    <inlineHelpText>Enter the cost per unit of measure of the
+project/component/subcomponent total cost of material sourced from outside the U.S.</inlineHelpText>
+    <label>Non-U.S. Material Cost/ Unit of Measure</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

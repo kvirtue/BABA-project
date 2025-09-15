@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Waiver__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Waiver</label>
+    <referenceTo>Waiver__c</referenceTo>
+    <relationshipLabel>Project Material</relationshipLabel>
+    <relationshipName>Project_Material</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
